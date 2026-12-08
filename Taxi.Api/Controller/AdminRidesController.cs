@@ -176,7 +176,9 @@ namespace Taxi.Api.Controller
                 CompletedAt = ride.CompletedAt,
                 CancelledAt = ride.CancelledAt,
                 CancelledBy = ride.CancelledBy?.ToString(),
-                CancelReason = ride.CancelReason
+                CancelReason = ride.CancelReason,
+                PickupAddress = ride.PickupAddress,
+                DropoffAddress = ride.DropoffAddress
             };
         }
     }

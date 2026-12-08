@@ -11,5 +11,7 @@
         public decimal EstimatedFare { get; set; }
         public double DistanceToPickupKm { get; set; }
         public DateTime RequestedAt { get; set; }
+        public string? PickupAddress { get; set; }
+        public string? DropoffAddress { get; set; }
     }
 }

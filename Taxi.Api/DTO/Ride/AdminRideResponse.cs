@@ -13,6 +13,8 @@ namespace Taxi.Api.DTO.Ride
         public string Status { get; set; } = string.Empty;
         public double PickupLat { get; set; }
         public double PickupLog { get; set; }
+        public string? PickupAddress { get; set; }
+        public string? DropoffAddress { get; set; }
         public double DropoffLat { get; set; }
         public double DropoffLog { get; set; }
         public decimal EstimatedFare { get; set; }
@@ -24,5 +26,6 @@ namespace Taxi.Api.DTO.Ride
         public DateTime? CancelledAt { get; set; }
         public string? CancelledBy { get; set; }
         public string? CancelReason { get; set; }
+
     }
 }

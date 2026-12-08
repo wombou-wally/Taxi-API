@@ -83,6 +83,8 @@ namespace Taxi.Api.Controller
                 DropoffLatitude = request.DropoffLat,
                 DropoffLongitude = request.DropoffLog,
                 EstimatedFare = fare,
+                PickupAddress = request.PickupAddress,
+                DropoffAddress = request.DropoffAddress,
             };
             _context.Rides.Add(ride);
 
@@ -215,7 +217,9 @@ namespace Taxi.Api.Controller
                     DropoffLog = x.Ride.DropoffLongitude,
                     EstimatedFare = x.Ride.EstimatedFare,
                     DistanceToPickupKm = Math.Round(x.Distance, 1),
-                    RequestedAt = x.Ride.RequestedAt
+                    RequestedAt = x.Ride.RequestedAt,
+                    DropoffAddress = x.Ride.DropoffAddress,
+                    PickupAddress = x.Ride.PickupAddress
                 })
                 .ToList();
 
@@ -532,6 +536,8 @@ namespace Taxi.Api.Controller
             CancelReason = ride.CancelReason,
             Status = ride.Status.ToString(),
             VehicleTypeId = ride.VehicleTypeId,
+            PickupAddress = ride.PickupAddress,
+            DropoffAddress = ride.DropoffAddress
         };
 
         // ExecuteUpdate does not touch tracked objects, so the ride is read fresh from the database.

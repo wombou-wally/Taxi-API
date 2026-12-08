@@ -3,12 +3,12 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Npgsql;
+using System.Numerics;
 using System.Reflection;
 using Taxi.Api.Data;
 using Taxi.Api.DTO.Auth;
 using Taxi.Api.Models;
 using Taxi.Api.Services;
-
 namespace Taxi.Api.Controller
 {
     [ApiController]
@@ -19,7 +19,6 @@ namespace Taxi.Api.Controller
         private readonly TaxiDbContext _context;
         private readonly IPasswordHasher<User> _hasher;
         private readonly JwtTokenService _jwtTokenService;
-
         public AuthController(TaxiDbContext context, IPasswordHasher<User> hasher, JwtTokenService token)
         {
             _context = context;

@@ -127,6 +127,10 @@ namespace Taxi.Api.Migrations
                     b.Property<int?>("DriverProfileUserId")
                         .HasColumnType("integer");
 
+                    b.Property<string>("DropoffAddress")
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)");
+
                     b.Property<double>("DropoffLatitude")
                         .HasColumnType("double precision");
 
@@ -140,6 +144,10 @@ namespace Taxi.Api.Migrations
                     b.Property<decimal?>("FinalFare")
                         .HasPrecision(10, 2)
                         .HasColumnType("numeric(10,2)");
+
+                    b.Property<string>("PickupAddress")
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)");
 
                     b.Property<double>("PickupLatitude")
                         .HasColumnType("double precision");

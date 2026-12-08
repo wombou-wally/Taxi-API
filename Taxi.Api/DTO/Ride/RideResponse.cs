@@ -19,5 +19,7 @@ namespace Taxi.Api.DTO.Ride
         public DateTime? CancelledAt { get; set; }
         public string? CancelledBy { get; set; }
         public string? CancelReason { get; set; }
+        public string? PickupAddress { get; set; }
+        public string? DropoffAddress { get; set; }
     }
 }

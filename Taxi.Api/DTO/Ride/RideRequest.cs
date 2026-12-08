@@ -9,5 +9,7 @@ namespace Taxi.Api.DTO.Ride
         [Range(-90, 90)] public required double DropoffLat { get; set; }
         [Range(-180, 180)] public required double DropoffLog { get; set; }
         public required int VehicleTypeId { get; set; }
+        [MaxLength(200)] public string? PickupAddress { get; set; }
+        [MaxLength(200)] public string? DropoffAddress { get; set; }
     }
 }

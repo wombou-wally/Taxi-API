@@ -1,4 +1,6 @@
-﻿namespace Taxi.Api.Models
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace Taxi.Api.Models
 {
     public class Ride
     {
@@ -25,5 +27,7 @@
         public DateTime? CancelledAt { get; set; }
         public Role? CancelledBy { get; set; }
         public string? CancelReason { get; set; }
+        [MaxLength(200)] public string? PickupAddress { get; set; }
+        [MaxLength(200)] public string? DropoffAddress { get; set; }
     }
 }
