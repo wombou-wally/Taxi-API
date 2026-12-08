@@ -10,7 +10,11 @@ namespace Taxi.Api.Hubs
     {
         public override async Task OnConnectedAsync()
         {
-            
+            if(Context.User == null)
+            {
+                Context.Abort();
+                return;
+            }
             int id = Context.User.GetUserId();
             await Groups.AddToGroupAsync(Context.ConnectionId,RideGroups.User(id));
             var role = Context.User.GetUserRole();
